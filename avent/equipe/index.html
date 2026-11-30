@@ -16,6 +16,7 @@ html,body{margin:0;min-height:100%}
 body{font-family:Roobert,system-ui,sans-serif;color:#fff;background:#ED6EA7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(38deg,#115055 7%,#ED6EA7 46%,#F3953F 92%)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:url(../grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#neige{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .page{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt cab" "out cab";grid-template-rows:1fr auto;column-gap:clamp(24px,5vw,90px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,56px)}
 .txt{grid-area:txt;align-self:end;max-width:520px}
 .scene{grid-area:cab;perspective:1500px}
@@ -153,6 +154,7 @@ dialog.pret .carte>:nth-child(5){transition-delay:.86s}
 </style>
 </head>
 <body>
+<canvas id="neige" aria-hidden="true"></canvas>
 <main class="page">
   <section class="txt">
     <img class="logo" src="../logo.png" alt="Largo">
@@ -372,6 +374,34 @@ if(!calme&&window.matchMedia('(hover:hover)').matches){
   },{passive:true});
 }
 cab.addEventListener('animationend',e=>{if(e.animationName==='arrive')cab.style.animation='none'});
+
+// ---------- la neige tombe en fond, derrière le meuble
+(function(){
+  const c=$('neige');if(!c||calme||!c.getContext) return;
+  const x=c.getContext('2d');let W=0,H=0,fl=[],last=0,actif=true;
+  const nv=haut=>{const z=Math.random();return{x:Math.random()*W,y:haut?-12:Math.random()*H,r:1+z*z*3.4,v:16+z*48,a:.22+z*.62,p:Math.random()*6.28,s:.35+Math.random()*.9,d:6+Math.random()*24}};
+  function taille(){
+    const D=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;
+    c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0);x.fillStyle='#fff';
+    const n=Math.round(Math.min(150,Math.max(40,W*H/10500)));
+    while(fl.length<n) fl.push(nv(false));
+    fl.length=n;
+  }
+  function pas(t){
+    if(!actif) return;
+    const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    x.clearRect(0,0,W,H);
+    for(const f of fl){
+      f.y+=f.v*dt;f.p+=f.s*dt;
+      if(f.y>H+12) Object.assign(f,nv(true));
+      x.globalAlpha=f.a;x.beginPath();x.arc(f.x+Math.sin(f.p)*f.d,f.y,f.r,0,6.2832);x.fill();
+    }
+    requestAnimationFrame(pas);
+  }
+  taille();addEventListener('resize',taille);
+  document.addEventListener('visibilitychange',()=>{actif=!document.hidden;if(actif){last=performance.now();requestAnimationFrame(pas)}});
+  requestAnimationFrame(pas);
+})();
 
 $('demo').addEventListener('click',e=>{demo=!demo;e.currentTarget.setAttribute('aria-pressed',demo);e.currentTarget.textContent=demo?'Mode présentation : revenir à la date du jour':'Mode présentation : tout déverrouiller';msg.textContent=demo?'Tous les tiroirs sont déverrouillés.':'';etat()});
 $('raz').addEventListener('click',()=>{ouverts.clear();garde();msg.textContent='';etat()});
