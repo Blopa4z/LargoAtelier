@@ -2,7 +2,7 @@
 
 Reconditionnez un smartphone en six étapes, comme dans l'atelier Largo près de Nantes.
 
-La page tient dans un seul fichier, `index.html`.
+La page tient dans un seul fichier, `index.html` (version 4 : textures, modélisation et gestes revus). `apercu.jpg` est l'image affichée quand on partage le lien.
 
 ## Calendrier de l'avent du reconditionné (décembre 2026)
 
