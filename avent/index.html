@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="24 tiroirs, zéro emballage. Chaque jour jusqu'à Noël, une info vérifiée sur le reconditionné, et quelques bons plans Largo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Le calendrier de l'avent du reconditionné, par Largo">
+<meta property="og:description" content="24 tiroirs, zéro emballage. Chaque jour jusqu'à Noël, une info vérifiée sur le reconditionné.">
+<meta property="og:image" content="https://blopa4z.github.io/LargoAtelier/avent/apercu.jpg">
+<meta property="og:url" content="https://blopa4z.github.io/LargoAtelier/avent/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<title>Largo, le calendrier de l'avent du reconditionné</title>
+<style>
+@font-face{font-family:Roobert;src:url(Roobert-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Roobert;src:url(Roobert-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Roobert;src:url(Roobert-Heavy.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--vert:#115055;--nuit:#073234;--rose:#ED6EA7;--orange:#F3953F;--piste:#f4e6ec}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Roobert,system-ui,sans-serif;color:#fff;background:#ED6EA7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(38deg,#115055 7%,#ED6EA7 46%,#F3953F 92%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:url(grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+.page{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"txt cab" "out cab";grid-template-rows:1fr auto;column-gap:clamp(24px,5vw,90px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(22px,4vw,56px)}
+.txt{grid-area:txt;align-self:end;max-width:520px}
+.scene{grid-area:cab;perspective:1500px}
+.bloc-outils{grid-area:out;align-self:start;max-width:520px;padding-bottom:4vh}
+.logo{height:46px;display:block;margin-bottom:clamp(28px,6vh,72px)}
+h1{font-weight:900;font-size:clamp(40px,5.6vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 22px}
+h1 span{color:var(--nuit)}
+.sub{font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin:0 0 26px;max-width:30em}
+.cta{font:inherit;font-weight:600;font-size:18px;color:var(--nuit);background:#fff;border:0;border-radius:999px;padding:15px 28px;cursor:pointer;margin:0 0 22px;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 10px 26px rgba(6,36,38,.22)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(6,36,38,.28)}
+.cta:focus-visible{outline:3px solid var(--nuit);outline-offset:3px}
+.cta[hidden]{display:none}
+.etat{font-weight:600;font-size:17px;margin:0 0 10px}
+.msg{min-height:1.5em;font-size:17px;margin:0;color:var(--nuit);font-weight:600}
+.outils{margin-top:clamp(18px,4vh,40px);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+.outils button{font:inherit;color:#fff;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.outils button:hover{opacity:1}
+.note{font-size:13px;opacity:.8;margin:14px 0 0;max-width:34em;line-height:1.4}
+
+/* le meuble */
+.cab{position:relative;aspect-ratio:1208/2503;height:min(84vh,860px);container-type:size;user-select:none;--rx:0deg;--ry:0deg;--sx:0px;--sy:0px;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s;filter:drop-shadow(calc(14px + var(--sx)) calc(22px + var(--sy)) 30px rgba(6,36,38,.38));animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.cab>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.reflet{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(cabinet.webp) center/100% 100% no-repeat;mask:url(cabinet.webp) center/100% 100% no-repeat;overflow:hidden;z-index:4}
+.reflet::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.34) 50%,rgba(255,255,255,0));transform:skewX(-14deg);animation:reflet 1.7s cubic-bezier(.4,0,.2,1) .7s both}
+@keyframes reflet{to{left:130%}}
+.dr{position:absolute;border:0;padding:0;margin:0;background:none;cursor:pointer;perspective:520px;font:inherit;color:#fff;-webkit-tap-highlight-color:transparent}
+.dr:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:6}
+.hole{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 100%,#ffc978 0%,rgba(255,196,110,.5) 32%,rgba(255,196,110,0) 74%),linear-gradient(#031314 0,#08292b 16%,#0c3a3d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hole b{font-weight:900;color:#ffe2b0;letter-spacing:-.03em;line-height:.95;font-size:5cqw;padding:0 4%;opacity:0;transform:translateY(18%);transition:opacity .5s ease .45s,transform .6s cubic-bezier(.2,.8,.2,1) .45s}
+.hole b.m{font-size:3.7cqw}.hole b.l{font-size:3.05cqw}
+.hole small{position:absolute;left:9%;top:6%;font-weight:900;font-size:2.6cqw;color:rgba(255,226,176,.55)}
+.hole img{height:76%;max-width:80%;object-fit:contain;opacity:0;transform:translateY(14%);transition:opacity .5s ease .45s,transform .6s cubic-bezier(.2,.8,.2,1) .45s}
+.dr.ouvert .hole b,.dr.ouvert .hole img{opacity:1;transform:none}
+.door{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.75,.2,1)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f{background-image:url(cabinet.webp);background-repeat:no-repeat}
+.f i{position:absolute;left:9%;top:6%;font-style:normal;font-weight:900;font-size:4.6cqw;letter-spacing:-.02em;color:#fff}
+.f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.34));opacity:0;transition:opacity .9s}
+.b{background:linear-gradient(90deg,#0b3336,#124a4e);transform:rotateY(180deg)}
+.dr.ferme .f i{opacity:.5}
+.dr.ouvert .door{transform:rotateY(-112deg)}
+.dr.ouvert .f::after{opacity:1}
+.dr.ouvert{z-index:2}
+@media (hover:hover){.dr:not(.ferme):not(.ouvert):not(.jour):hover .door{transform:rotateY(-38deg)}.dr:not(.ferme):not(.ouvert):hover{z-index:3}}
+/* le tiroir du jour laisse passer la lumière */
+.dr.jour::before{content:"";position:absolute;inset:.2cqw;box-shadow:0 0 0 .45cqw #ffe9c4,0 0 5cqw 2cqw rgba(255,214,150,.9);animation:lueur 2.8s ease-in-out infinite;z-index:-1}
+.dr.jour{z-index:3}
+.dr.jour .door{animation:entrouvert 2.8s ease-in-out infinite}
+@keyframes lueur{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes entrouvert{0%,100%{transform:rotateY(-30deg)}50%{transform:rotateY(-48deg)}}
+.dr.non .door{animation:non .42s ease}
+@keyframes non{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5%)}50%{transform:translateX(2.5%)}75%{transform:translateX(-1.5%)}}
+
+/* la carte */
+.voile{position:fixed;inset:0;background:rgba(7,50,52,.44);opacity:0;pointer-events:none;transition:opacity .6s ease;z-index:50}
+.voile.on{opacity:1}
+dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:var(--nuit);font-family:inherit;box-shadow:0 30px 80px rgba(6,36,38,.45);will-change:transform}
+dialog::backdrop{background:transparent}
+.carte{padding:clamp(26px,5vw,40px)}
+.carte>*{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+dialog.pret .carte>*{opacity:1;transform:none}
+dialog.pret .carte>:nth-child(1){transition-delay:.44s}dialog.pret .carte>:nth-child(2){transition-delay:.56s}
+dialog.pret .carte>:nth-child(3){transition-delay:.66s}dialog.pret .carte>:nth-child(4){transition-delay:.76s}
+dialog.pret .carte>:nth-child(5){transition-delay:.86s}
+.tete{display:flex;flex-direction:column;position:relative}
+.offre .tete{padding-right:min(38%,200px);min-height:218px;justify-content:center;margin-bottom:6px}
+.offre #dt{order:1;margin:0 0 14px;font-size:clamp(24px,4.8vw,34px)}
+.offre #da{order:2}.offre #dk{order:3;font-size:clamp(38px,8.2vw,60px)}.offre #dn{order:4}
+.apd{font-weight:600;font-size:16px;margin:0 0 2px;color:var(--vert)}
+.neuf{font-size:17px;margin:8px 0 0;color:#3c5d5f}
+.neuf s{text-decoration-thickness:2px;text-decoration-color:var(--rose)}
+.pk{position:absolute;right:0;top:50%;width:min(33%,170px);max-height:220px;object-fit:contain;transform:translateY(-50%) rotate(4deg);filter:drop-shadow(0 14px 18px rgba(6,36,38,.28))}
+.pk[hidden],.apd[hidden],.neuf[hidden]{display:none}
+.date{font-weight:600;font-size:15px;color:var(--vert);margin:0 0 14px}
+.k{font-weight:900;font-size:clamp(52px,11vw,88px);line-height:.95;letter-spacing:-.04em;color:var(--rose);margin:0;font-variant-numeric:tabular-nums}
+.k.long{font-size:clamp(40px,8.4vw,64px)}
+.t{font-weight:900;font-size:clamp(24px,4.6vw,32px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 18px}
+.p{font-size:18px;line-height:1.5;margin:0 0 20px}
+.src{font-size:14px;line-height:1.4;margin:0 0 24px;color:#3c5d5f}
+.src a{color:inherit;text-underline-offset:3px}
+.bas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:16px;border-radius:999px;padding:13px 24px;border:2px solid var(--nuit);background:var(--nuit);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.b2{background:#fff;color:var(--nuit)}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+
+/* les petits graphiques */
+.viz{margin:0 0 20px;padding:18px 20px;border-radius:18px;background:#faf3f6}
+.viz[hidden]{display:none}
+.viz .leg{font-size:15px;font-weight:600;line-height:1.3;color:var(--vert);margin:0}
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{width:92px;height:92px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13}
+.ring .p0{stroke:var(--piste)}
+.ring .p1{stroke:var(--rose);stroke-linecap:round;stroke-dasharray:238.76;stroke-dashoffset:238.76;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1) .8s}
+.go .ring .p1{stroke-dashoffset:var(--off)}
+.ring strong{display:block;font-weight:900;font-size:26px;letter-spacing:-.02em;color:var(--nuit);margin-bottom:2px}
+.dots{display:flex;flex-wrap:wrap;gap:var(--g,7px);margin-bottom:12px}
+.dots span{width:var(--d,16px);height:var(--d,16px);border-radius:50%;background:var(--piste);transform:scale(.4);opacity:.4;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .3s,background .3s}
+.dots.tel span{width:34px;height:60px;border-radius:9px}
+.go .dots span{transform:none;opacity:1}
+.go .dots span.on{background:var(--rose)}
+.go .dots span:nth-child(3n).on{background:var(--orange)}
+.go .dots.tel span.on{background:var(--rose)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg span{flex:1;height:16px;border-radius:8px;background:var(--piste);overflow:hidden;position:relative}
+.seg span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rose),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.go .seg span::after{transform:none;transition-delay:var(--dl,450ms)}
+.bars{display:grid;gap:10px;margin-bottom:12px}
+.bars div{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.bars i{display:block;height:18px;border-radius:9px;background:var(--piste);position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:9px;background:var(--vert);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .8s}
+.bars div:last-child i::after{background:var(--rose)}
+.bars.neutre div i::after{background:var(--rose)}
+.bars em{font-style:normal;font-weight:400;font-size:13px;color:#3c5d5f;grid-column:2;margin-top:-6px}
+.go .bars i::after{transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-weight:900;font-size:17px;padding:10px 16px;border-radius:12px;background:#fff;border:2px solid var(--nuit);transform:translateY(10px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.go .chips span{transform:none;opacity:1}
+
+@media (max-width:860px){
+ .page{grid-template-columns:1fr;grid-template-areas:"txt" "cab" "out";grid-template-rows:auto;row-gap:22px;align-items:start;justify-items:center}
+ .txt{max-width:560px;width:100%}
+ .logo{height:38px;margin-bottom:26px}
+ .cab{height:auto;width:min(76vw,400px)}
+ .outils{margin-top:4px}
+ .bloc-outils{width:100%;max-width:560px;padding-bottom:10px}
+ .bars div{grid-template-columns:104px 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ .door,.cab,.carte>*,.hole b,.voile{transition:none!important}
+ .cab,.reflet::before,.dr.jour .door,.dr.jour::before,.dr.non .door{animation:none!important}
+ .reflet{display:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="txt">
+    <img class="logo" src="logo.png" alt="Largo">
+    <h1><span>24 tiroirs.</span><br>Zéro emballage.</h1>
+    <p class="sub">Chaque jour jusqu'à Noël, un tiroir s'ouvre sur une info vérifiée à propos du reconditionné. Datée, sourcée, sans paillettes.</p>
+    <button class="cta" id="cta" type="button" hidden></button>
+    <p class="etat" id="etat"></p>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+  <div class="scene">
+    <section class="cab" id="cab" aria-label="Calendrier de l'avent, 24 tiroirs">
+      <img src="cabinet.webp" alt="" draggable="false">
+      <div class="reflet" aria-hidden="true"></div>
+    </section>
+  </div>
+  <div class="bloc-outils">
+    <p class="note">Informations vérifiées le 30 novembre 2026. La source de chaque chiffre est indiquée dans son tiroir.</p>
+  </div>
+</main>
+<div class="voile" id="voile"></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="carte" id="carte">
+    <div class="tete">
+      <img class="pk" id="di" alt="" hidden>
+      <p class="date" id="dd"></p>
+      <p class="k" id="dk"></p>
+      <p class="t" id="dt"></p>
+      <p class="apd" id="da" hidden>à partir de</p>
+      <p class="neuf" id="dn" hidden></p>
+    </div>
+    <div class="viz" id="dv" hidden></div>
+    <p class="p" id="dp"></p>
+    <p class="src" id="ds"></p>
+    <div class="bas">
+      <button class="btn" id="fermer" type="button">Refermer la carte</button>
+      <a class="btn b2" id="voir" href="https://www.largo.fr/" target="_blank" rel="noopener">Voir les reconditionnés Largo</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const TILES=[{"n": 1, "x": 6.043, "y": 5.194, "w": 22.02, "h": 14.463}, {"n": 2, "x": 29.553, "y": 5.194, "w": 20.199, "h": 14.463}, {"n": 3, "x": 51.242, "y": 5.194, "w": 19.868, "h": 14.463}, {"n": 4, "x": 72.517, "y": 5.194, "w": 21.772, "h": 14.463}, {"n": 5, "x": 6.043, "y": 20.615, "w": 22.02, "h": 14.183}, {"n": 6, "x": 29.553, "y": 20.615, "w": 20.199, "h": 14.183}, {"n": 7, "x": 51.242, "y": 20.615, "w": 19.868, "h": 14.183}, {"n": 8, "x": 72.517, "y": 20.615, "w": 21.772, "h": 14.183}, {"n": 9, "x": 6.043, "y": 35.757, "w": 22.02, "h": 14.183}, {"n": 10, "x": 29.553, "y": 35.757, "w": 20.199, "h": 14.183}, {"n": 11, "x": 51.242, "y": 35.757, "w": 19.868, "h": 14.183}, {"n": 12, "x": 72.517, "y": 35.757, "w": 21.772, "h": 14.183}, {"n": 13, "x": 6.043, "y": 50.939, "w": 22.02, "h": 14.143}, {"n": 14, "x": 29.553, "y": 50.939, "w": 20.199, "h": 14.143}, {"n": 15, "x": 51.242, "y": 50.939, "w": 19.868, "h": 14.143}, {"n": 16, "x": 72.517, "y": 50.939, "w": 21.772, "h": 14.143}, {"n": 17, "x": 6.043, "y": 66.081, "w": 22.02, "h": 13.704}, {"n": 18, "x": 29.553, "y": 66.081, "w": 20.199, "h": 13.704}, {"n": 19, "x": 51.242, "y": 66.081, "w": 19.868, "h": 13.704}, {"n": 20, "x": 72.517, "y": 66.081, "w": 21.772, "h": 13.704}, {"n": 21, "x": 6.043, "y": 80.703, "w": 22.02, "h": 14.263}, {"n": 22, "x": 29.553, "y": 80.703, "w": 20.199, "h": 14.263}, {"n": 23, "x": 51.242, "y": 80.703, "w": 19.868, "h": 14.263}, {"n": 24, "x": 72.517, "y": 80.703, "w": 21.772, "h": 14.263}];
+const CASES=[{"k": "82 kg", "t": "de matières premières laissées tranquilles", "p": "C'est ce qu'on évite d'extraire en choisissant un smartphone reconditionné plutôt qu'un neuf. Votre poche ne sent pas la différence, la planète si.", "s": "ADEME, étude sur les produits reconditionnés, 2022", "u": "https://agirpourlatransition.ademe.fr/particuliers/economiser/shopping-economies/bien-acheter-smartphone-reconditionne", "n": 1}, {"k": "70 matériaux", "t": "pour un objet de 150 grammes", "p": "Fabriquer un smartphone demande environ 70 matériaux différents et 70 kg de matières premières. Autant le faire durer.", "s": "Insee, d'après l'ADEME et l'Arcep, 2025", "u": "https://www.insee.fr/fr/statistiques/8616809", "v": {"type": "dots", "n": 70, "on": 70, "l": "70 matériaux différents dans un seul téléphone"}, "n": 2}, {"k": "37", "t": "points de contrôle par appareil", "p": "Chaque appareil qui passe par notre atelier est testé sur 37 points de contrôle avant de repartir. Pas 36.", "s": "largo.fr, La qualité Largo", "u": "https://www.largo.fr/content/la-qualite-largo.html", "v": {"type": "dots", "n": 37, "on": 37, "l": "37 contrôles, un par un"}, "n": 3}, {"type": "offre", "k": "279,99 €", "t": "iPhone 13 reconditionné", "p": "Le bon plan qui dure : reconditionné en France, testé sur 37 points de contrôle, garanti 24 mois.", "neuf": "749 €", "img": "p_ip13.webp", "u": "https://www.largo.fr/iphone-13-reconditionne/", "s": "", "note": "Prix le plus bas en stock relevé le 30 novembre 2026 sur largo.fr. Il varie selon l'état, la capacité et le stock.", "bf": true, "n": 4}, {"k": "97 %", "t": "des émissions avant le premier appel", "p": "97 % des émissions liées à un smartphone viennent de sa fabrication. Le téléphone le plus sobre est celui qui existe déjà.", "s": "Insee, d'après l'ADEME et l'Arcep, 2025", "u": "https://www.insee.fr/fr/statistiques/8616809", "v": {"type": "ring", "v": 97, "l": "des émissions viennent de la fabrication"}, "n": 5}, {"k": "Offert", "t": "le support magnétique 3-en-1", "p": "Jusqu'au 10 décembre, le support magnétique à ventouse 3-en-1 (valeur 19,90 €) est offert pour l'achat d'un appareil reconditionné de la sélection Black Friday, avec le code BLACKFRIDAY26. Conditions complètes sur largo.fr.", "s": "largo.fr, conditions des offres en cours", "u": "https://www.largo.fr/content/conditions-des-offres-en-cours.html", "n": 6}, {"k": "46 millions", "t": "de téléphones dorment dans nos tiroirs", "p": "Les trois quarts fonctionnent encore. Le vôtre a peut-être mieux à faire que tenir compagnie aux vieux chargeurs.", "s": "ecosystem, étude Harris Interactive et Crédoc, 2023", "u": "https://www.ecosystem.eco/document/155", "v": {"type": "dots", "n": 4, "on": 3, "l": "3 sur 4 fonctionnent encore"}, "n": 7}, {"type": "offre", "k": "409,99 €", "t": "Galaxy S24 reconditionné", "p": "Un Galaxy récent sans le prix du neuf. Reconditionné en France, garanti 24 mois.", "neuf": "899 €", "img": "p_s24.webp", "u": "https://www.largo.fr/samsung-galaxy-s24-reconditionne/", "s": "", "note": "Prix le plus bas en stock relevé le 30 novembre 2026 sur largo.fr. Il varie selon l'état, la capacité et le stock.", "bf": true, "n": 8}, {"k": "87 %", "t": "de gaz à effet de serre en moins", "p": "C'est l'écart entre un téléphone reconditionné et son équivalent neuf, d'après l'ADEME. Même écran, même appareil photo, pas le même bilan.", "s": "ADEME, étude sur les produits reconditionnés, 2022", "u": "https://agirpourlatransition.ademe.fr/particuliers/economiser/shopping-economies/bien-acheter-smartphone-reconditionne", "v": {"type": "bars", "rows": [["Neuf", 100], ["Reconditionné", 13]], "l": "Émissions de gaz à effet de serre"}, "n": 9}, {"k": "24 mois", "t": "de garantie, 21 jours pour tester", "p": "Tous nos appareils sont garantis 24 mois. Et vous avez 21 jours pour essayer le vôtre et être remboursé s'il ne vous convient pas.", "s": "largo.fr", "u": "https://www.largo.fr/", "v": {"type": "dots", "n": 24, "on": 24, "l": "24 mois, un point par mois"}, "n": 10}, {"k": "62 millions", "t": "de tonnes de déchets électroniques", "p": "C'est le record mondial atteint en 2022. Moins d'un quart a été collecté et recyclé correctement.", "s": "Global E-waste Monitor 2024, Nations unies", "u": "https://www.itu.int/fr/mediacentre/Pages/PR-2024-03-20-e-waste-recycling.aspx", "v": {"type": "ring", "v": 22.3, "l": "seulement ont été collectés et recyclés correctement", "t": "22,3 %"}, "n": 11}, {"type": "offre", "k": "429,99 €", "t": "iPhone 15 reconditionné", "p": "Port USB-C et Dynamic Island, sans le prix du neuf. Garanti 24 mois, 21 jours pour changer d'avis.", "neuf": "869 €", "img": "p_ip15.webp", "u": "https://www.largo.fr/iphone-15-reconditionne/", "s": "", "note": "Prix le plus bas en stock relevé le 30 novembre 2026 sur largo.fr. Il varie selon l'état, la capacité et le stock.", "bf": false, "n": 12}, {"k": "7 ans", "t": "de pièces détachées, c'est la règle", "p": "Depuis le 20 juin 2025, les fabricants doivent fournir les pièces des smartphones vendus en Europe pendant au moins 7 ans après la fin de leur commercialisation, et des mises à jour pendant au moins 5 ans. Réparer devient plus simple.", "s": "Direction générale des entreprises, 2025", "u": "https://www.entreprises.gouv.fr/la-dge/actualites/duree-de-vie-des-smartphones-et-tablettes-les-nouvelles-regles-en-vigueur", "v": {"type": "seg", "n": 7, "l": "7 ans de pièces, 5 ans de mises à jour au minimum"}, "n": 13}, {"k": "4,4 %", "t": "de l'empreinte carbone de la France", "p": "C'est le poids du numérique en 2022. La moitié vient de nos appareils : téléphones, ordinateurs, téléviseurs.", "s": "ADEME et Arcep, mise à jour de janvier 2025", "u": "https://www.vie-publique.fr/en-bref/298347-numerique-des-emissions-de-gaz-effet-de-serre-en-hausse", "v": {"type": "ring", "v": 4.4, "l": "de l'empreinte carbone nationale"}, "n": 14}, {"k": "1 sur 5", "t": "a déjà un smartphone de seconde main", "p": "20 % des personnes équipées d'un smartphone en possèdent un d'occasion. Vous êtes en bonne compagnie.", "s": "Baromètre du numérique 2026, Arcep", "u": "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2026.html", "v": {"type": "dots", "n": 5, "on": 1, "l": "1 personne équipée sur 5"}, "n": 15}, {"type": "offre", "k": "389,99 €", "t": "iPad 10 reconditionné", "p": "Pour les séries, les devoirs et les recettes de Noël. Reconditionné en France, garanti 24 mois.", "neuf": "789 €", "img": "p_ipad10.webp", "u": "https://www.largo.fr/ipad-10e-generation-2022-64-go-bleu-reconditionne.html", "s": "", "note": "Prix le plus bas en stock relevé le 30 novembre 2026 sur largo.fr. Il varie selon l'état, la capacité et le stock.", "bf": false, "n": 16}, {"k": "15 000", "t": "appareils reconditionnés chaque mois", "p": "C'est le rythme de notre atelier de 1 200 m², près de Nantes. Un par un.", "s": "largo.fr, La qualité Largo", "u": "https://www.largo.fr/content/la-qualite-largo.html", "n": 17}, {"k": "25 €", "t": "de bonus pour faire réparer", "p": "Écran cassé, batterie fatiguée : chez un réparateur labellisé QualiRépar, le bonus réparation retire 25 € de la facture d'un smartphone qui n'est plus sous garantie.", "s": "economie.gouv.fr et ecosystem", "u": "https://www.economie.gouv.fr/node/3225717", "n": 18}, {"k": "72 h", "t": "en moyenne en cas de panne", "p": "Notre service après-vente est géré en France, à Nantes. En cas de panne, votre appareil est immobilisé 72 h en moyenne.", "s": "largo.fr, La qualité Largo", "u": "https://www.largo.fr/content/la-qualite-largo.html", "v": {"type": "seg", "n": 3, "l": "72 heures, soit 3 jours en moyenne"}, "n": 19}, {"type": "offre", "k": "199,99 €", "t": "iPhone 12 reconditionné", "p": "Le premier iPhone 5G, à petit prix. Reconditionné en France, garanti 24 mois.", "neuf": "859 €", "img": "p_ip12.webp", "u": "https://www.largo.fr/iphone-12-reconditionne/", "s": "", "note": "Prix le plus bas en stock relevé le 30 novembre 2026 sur largo.fr. Il varie selon l'état, la capacité et le stock.", "bf": false, "n": 20}, {"k": "3 labels", "t": "pour ne pas nous croire sur parole", "p": "Largo est labellisé Lucie 26000 pour sa démarche RSE, certifié ISO 14001 pour l'environnement et porte le label RecQ, qui garantit la qualité du reconditionnement.", "s": "largo.fr et Nantes Métropole, 2026", "u": "https://www.largo.fr/content/la-qualite-largo.html", "v": {"type": "chips", "items": ["Lucie 26000", "ISO 14001", "RecQ"]}, "n": 21}, {"k": "10 ans", "t": "et 700 000 smartphones", "p": "Largo a fêté ses 10 ans en 2026. Depuis 2016, 700 000 smartphones sont repartis de notre atelier pour une seconde vie.", "s": "Nantes Métropole, juillet 2026", "u": "https://metropole.nantes.fr/actualites/largo-10-ans-de-reconditionnement-made-in-nantes-metropole", "v": {"type": "seg", "n": 10, "l": "De 2016 à 2026"}, "n": 22}, {"k": "Gardez-le", "t": "le plus longtemps possible", "p": "Le conseil de l'ADEME pour que le reconditionné tienne ses promesses : garder son téléphone longtemps, et ne pas courir après le modèle le plus récent.", "s": "ADEME, infographie « Pourquoi préférer un smartphone reconditionné ? »", "u": "https://librairie.ademe.fr/ged/5311/infographie-preferer-smartphone-reconditionne.pdf", "n": 23}, {"k": "Joyeux Noël", "t": "et longue vie à vos appareils", "p": "24 tiroirs ouverts, zéro emballage jeté. Merci d'avoir suivi ce calendrier, et très belles fêtes à vous.", "s": "", "u": "", "n": 24}];
+const CLE='largo-avent-2026';
+const $=id=>document.getElementById(id);
+const cab=$('cab'),dlg=$('dlg'),msg=$('msg'),voile=$('voile');
+const calme=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ouverts=new Set();
+try{ouverts=new Set(JSON.parse(localStorage.getItem(CLE)||'[]'))}catch(e){}
+const garde=()=>{try{localStorage.setItem(CLE,JSON.stringify([...ouverts]))}catch(e){}};
+const dj=n=>(n===1?'1er':n)+' décembre';
+
+// Jour courant : 0 avant le 1er décembre 2026, 24 après le 24.
+function jourCourant(){
+  const d=new Date(), debut=new Date(2026,11,1), fin=new Date(2026,11,25);
+  if(d<debut) return 0;
+  if(d>=fin) return 24;
+  return d.getDate();
+}
+const demo=false;
+const limite=()=>demo?24:jourCourant();
+
+const boutons=[];
+TILES.forEach(t=>{
+  const c=CASES[t.n-1];
+  const b=document.createElement('button');
+  b.type='button';b.className='dr';
+  b.style.cssText=`left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%`;
+  const px=t.x/(100-t.w)*100, py=t.y/(100-t.h)*100;
+  const cl=c.k.length>9?'l':c.k.length>5?'m':'';
+  b.innerHTML=`<span class="hole" aria-hidden="true"><small>${t.n}</small><b class="${cl}"></b></span><span class="door"><span class="f" style="background-size:${10000/t.w}% ${10000/t.h}%;background-position:${px}% ${py}%"><i aria-hidden="true">${t.n}</i></span><span class="b"></span></span>`;
+  if(c.type==='offre'){const im=document.createElement('img');im.src=c.img;im.alt='';b.querySelector('b').replaceWith(im)}else b.querySelector('b').textContent=c.k;
+  b.addEventListener('click',()=>clic(t.n));
+  cab.appendChild(b);boutons[t.n]=b;
+});
+
+function etat(){
+  const L=limite(), J=jourCourant();
+  boutons.forEach((b,n)=>{
+    if(!b) return;
+    const dispo=n<=L, ouv=ouverts.has(n)&&dispo;
+    b.classList.toggle('ferme',!dispo);
+    b.classList.toggle('ouvert',ouv);
+    b.classList.toggle('jour',!demo&&n===J&&!ouv);
+    b.setAttribute('aria-label',dispo?(ouv?`Tiroir ${n}, ouvert. Relire l'info du ${dj(n)}`:`Tiroir ${n}, à ouvrir`):`Tiroir ${n}, fermé jusqu'au ${dj(n)}`);
+  });
+  const nb=[...ouverts].filter(n=>n<=L).length;
+  $('etat').textContent=nb===0?'Aucun tiroir ouvert pour le moment.':nb===24?'Les 24 tiroirs sont ouverts. Joyeux Noël.':nb===1?'1 tiroir ouvert sur 24.':`${nb} tiroirs ouverts sur 24.`;
+  const cta=$('cta');
+  if(!demo&&J>=1){cta.hidden=false;cta.textContent=ouverts.has(J)?`Relire l'info du ${dj(J)}`:`Ouvrir le tiroir du ${dj(J)}`}else cta.hidden=true;
+  if(!demo&&J===0) msg.textContent='Premier tiroir le 1er décembre.';
+}
+function clic(n){
+  const b=boutons[n];
+  if(n>limite()){
+    b.classList.remove('non');void b.offsetWidth;b.classList.add('non');
+    msg.textContent=`Patience. Le tiroir ${n} s'ouvre le ${dj(n)}.`;
+    return;
+  }
+  msg.textContent='';
+  const deja=ouverts.has(n);
+  ouverts.add(n);garde();etat();
+  setTimeout(()=>carte(n),(!calme&&!deja)?430:0);
+}
+$('cta').addEventListener('click',()=>{const J=jourCourant();if(J<1)return;cab.scrollIntoView({behavior:calme?'auto':'smooth',block:'center'});setTimeout(()=>clic(J),calme?0:450)});
+
+// ---------- graphiques
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e};
+function viz(v){
+  const box=$('dv');box.textContent='';box.className='viz';
+  if(!v){box.hidden=true;return}
+  box.hidden=false;
+  if(v.type==='ring'){
+    const w=el('div','ring');
+    w.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="p0" cx="50" cy="50" r="38"/><circle class="p1" cx="50" cy="50" r="38"/></svg>';
+    w.style.setProperty('--off',(238.76*(1-v.v/100)).toFixed(2));
+    const tx=el('p','leg');if(v.t)tx.append(el('strong','',v.t));tx.append(v.l);w.append(tx);box.append(w);
+  }else if(v.type==='dots'){
+    const d=el('div','dots'+(v.n<=5?' tel':''));
+    const s=v.n>40?11:v.n>24?14:17;d.style.setProperty('--d',s+'px');d.style.setProperty('--g',(v.n>40?6:8)+'px');
+    const pas=Math.min(70,1100/v.n);
+    for(let i=0;i<v.n;i++){const p=el('span',i<v.on?'on':'');p.style.transitionDelay=(750+i*pas)+'ms';d.append(p)}
+    box.append(d,el('p','leg',v.l));
+  }else if(v.type==='seg'){
+    const d=el('div','seg');
+    for(let i=0;i<v.n;i++){const p=el('span');d.append(p);p.style.setProperty('--i',i)}
+    box.append(d,el('p','leg',v.l));
+    [...d.children].forEach((p,i)=>p.style.setProperty('--dl',(750+i*Math.min(170,1100/v.n))+'ms'));
+  }else if(v.type==='bars'){
+    const d=el('div','bars'+(v.vals?' neutre':''));
+    v.rows.forEach((r,i)=>{const l=el('div');l.append(el('span','',r[0]));const b=el('i');b.style.setProperty('--w',r[1]+'%');l.append(b);if(v.vals)l.append(el('em','',v.vals[i]));d.append(l)});
+    box.append(d,el('p','leg',v.l));
+  }else if(v.type==='mot'){
+    box.append(el('p','leg',v.l));
+  }else if(v.type==='chips'){
+    const d=el('div','chips');
+    v.items.forEach((t,i)=>{const s=el('span','',t);s.style.transitionDelay=(750+i*140)+'ms';d.append(s)});
+    box.append(d);
+  }
+}
+// ---------- chiffre qui défile
+function compte(node,k,from){
+  const m=k.match(/^(\d[\d ]*(?:,\d+)?)(.*)$/);
+  node.textContent=k;
+  if(!m||calme) return;
+  const brut=m[1].trim(), reste=k.slice(m[1].trimEnd().length);
+  const dec=(brut.split(',')[1]||'').length, val=parseFloat(brut.replace(/ /g,'').replace(',','.'));
+  if(val<10&&!dec) return;
+  const fmt=x=>{let s=x.toFixed(dec).replace('.',',');const p=s.split(',');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return p.join(',')+reste.replace(/^ /,' ')};
+  const a=from||0, t0=performance.now(), D=1100;
+  node.textContent=fmt(a);
+  const pas=t=>{const u=Math.min(1,(t-t0-520)/D);if(u<0){requestAnimationFrame(pas);return}const e=1-Math.pow(1-u,3);node.textContent=u>=1?fmt(val):fmt(a+(val-a)*e);if(u<1)requestAnimationFrame(pas)};
+  requestAnimationFrame(pas);
+}
+// ---------- carte : elle sort du tiroir et y retourne
+let source=null, ferme=false;
+function vecteur(){
+  if(!source) return null;
+  const r=dlg.getBoundingClientRect(), d=source.getBoundingClientRect();
+  return `translate(${d.left+d.width/2-r.left-r.width/2}px,${d.top+d.height/2-r.top-r.height/2}px) scale(${d.width/r.width},${d.height/r.height})`;
+}
+function carte(n){
+  const c=CASES[n-1];source=boutons[n];ferme=false;
+  const off=c.type==='offre';
+  $('carte').classList.toggle('offre',off);
+  $('dd').textContent=dj(n)+(off?", l'offre du jour":'');
+  $('dt').textContent=c.t;$('dp').textContent=c.p;
+  $('di').hidden=$('da').hidden=$('dn').hidden=!off;
+  if(off){$('di').src=c.img;const dn=$('dn');dn.textContent='';const st=document.createElement('s');st.textContent=c.neuf;dn.append(st,' neuf')}
+  $('voir').textContent=off?'Voir sur largo.fr':'Voir les reconditionnés Largo';$('voir').href=off?c.u:'https://www.largo.fr/';
+  viz(off&&c.bf&&(demo||jourCourant()<=10)?{type:'mot',l:"Jusqu'au 10 décembre, le support magnétique 3-en-1 est offert sur la sélection Black Friday avec le code BLACKFRIDAY26. Conditions sur largo.fr."}:c.v);
+  const s=$('ds');s.textContent='';
+  if(off){s.textContent=c.note;s.hidden=false}
+  else if(c.s){s.append('Source : ');const a=document.createElement('a');a.href=c.u;a.target='_blank';a.rel='noopener';a.textContent=c.s;s.append(a);s.hidden=false}else{s.hidden=true}
+  dlg.classList.remove('pret');$('dv').classList.remove('go');
+  if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
+  dlg.scrollTop=0;
+  voile.classList.add('on');
+  $('dk').classList.toggle('long',c.k.length>9);
+  compte($('dk'),c.k,c.from);
+  if(!calme&&dlg.animate){
+    const v=vecteur();
+    dlg.animate([{transform:v,opacity:0,borderRadius:'60px'},{opacity:1,offset:.3},{transform:'none',opacity:1,borderRadius:'28px'}],{duration:780,easing:'cubic-bezier(.45,.05,.15,1)'});
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{dlg.classList.add('pret');$('dv').classList.add('go')}));
+}
+function refermer(){
+  if(!dlg.open||ferme) return;ferme=true;
+  voile.classList.remove('on');
+  const fin=()=>{dlg.close();dlg.classList.remove('pret');if(source)source.focus({preventScroll:true})};
+  if(calme||!dlg.animate){fin();return}
+  dlg.classList.remove('pret');
+  const a=dlg.animate([{transform:'none',opacity:1},{opacity:1,offset:.55},{transform:vecteur(),opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.75,.2)'});
+  a.onfinish=fin;a.oncancel=fin;
+}
+$('fermer').addEventListener('click',refermer);
+dlg.addEventListener('cancel',e=>{e.preventDefault();refermer()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)refermer()});
+
+// ---------- le meuble suit légèrement le pointeur
+if(!calme&&window.matchMedia('(hover:hover)').matches){
+  let raf=0;
+  window.addEventListener('pointermove',e=>{
+    if(raf) return;
+    raf=requestAnimationFrame(()=>{raf=0;
+      const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      cab.style.setProperty('--ry',(x*7).toFixed(2)+'deg');cab.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');
+      cab.style.setProperty('--sx',(-x*26).toFixed(1)+'px');cab.style.setProperty('--sy',(-y*18).toFixed(1)+'px');
+    });
+  },{passive:true});
+}
+cab.addEventListener('animationend',e=>{if(e.animationName==='arrive')cab.style.animation='none'});
+
+etat();
+</script>
+</body>
+</html>
